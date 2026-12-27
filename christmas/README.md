@@ -18,7 +18,21 @@ Each cell counts observations with both prices, out of 396. The three earlier Fr
 | $10,000 | 385 | 377 | 381 | 389 |
 | $100,000 | 326 | 320 | 335 | 335 |
 
-**The two counts of 335 hide 40 changes.** At $100,000, the same 315 observations showed both prices on December 18 and 25. Another 20 showed both only on December 18 and 20 others only on December 25. The other 41 lacked at least one price on both dates.
+**Did a contract show both prices?** At $100,000, the answer changed in 40 of 396 observations. The same 315 showed both prices on December 18 and 25. Another 20 showed both only on December 18 and 20 others only on December 25. The other 41 lacked at least one price on both dates.
+
+**Which prices were present?** This more detailed question has four possible answers. The rows below represent December 18, the columns December 25. Changes fall outside the diagonal.
+
+| Dec 18 / Dec 25 at $100,000 | Both | Buy only | Sell only | Neither | Total |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Both | 315 | 2 | 9 | 9 | 335 |
+| Buy only | 4 | 6 | 3 | 0 | 13 |
+| Sell only | 9 | 0 | 1 | 5 | 15 |
+| Neither | 7 | 0 | 4 | 22 | 33 |
+| Total | 335 | 8 | 17 | 36 | 396 |
+
+**52 observations changed state.** They include the 40 that gained or lost a complete pair. In 12 more, the pair was incomplete on both dates. Five went from sell only to neither, four went from neither to sell only and three switched from buy only to sell only.
+
+In an earlier version, the PDF described the 20 observations that lost a pair as having lost at least one price. That wording also fits the five sell-only observations that lost their quote and the three buy-only ones that changed sides. We have clarified the distinction. The CSVs are unchanged.
 
 **Nine of the 66 contracts accounted for 54 of the 61 missing pairs on December 25 at $100,000.** Those nine never showed both prices in the six readings. Five had neither price throughout. Six of the nine had also gone without a pair in all 18 readings on the three earlier Fridays. At the other end, 51 contracts showed both prices in all six Christmas Day readings.
 
@@ -70,4 +84,4 @@ Feel.cash offers trading in some of these tokens and earns fees. We used AI to h
 
 ### Suggested citation
 
-Feel.cash (2026). *Did tokenized stocks still show buy and sell prices on Christmas Day?* [Data and calculations](https://github.com/gonzaloreciog/feel-tokenized-stock-quotes/tree/v2026.12-christmas/christmas).
+Feel.cash (2026). *Did tokenized stocks still show buy and sell prices on Christmas Day?* [Data and calculations](https://github.com/gonzaloreciog/feel-tokenized-stock-quotes/tree/v2026.12-christmas.1/christmas).

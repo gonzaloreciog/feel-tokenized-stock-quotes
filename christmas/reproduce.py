@@ -83,6 +83,17 @@ def compare_coverage(rows, first, second):
     }
 
 
+def quote_states(rows, start, end):
+    """Treat the presence of each quote as distinct from the presence of a pair."""
+    def side_state(value):
+        return "both" if value in BOTH else value
+
+    return Counter(
+        (side_state(row[start]), side_state(row[end]))
+        for row in rows
+    )
+
+
 def contract_hours(path, expected):
     with path.open(encoding="ascii", newline="") as f:
         grid = list(csv.DictReader(f))
@@ -126,6 +137,16 @@ def main():
     for first in ("dec18_100k", "dec25_1k"):
         second = "dec25_100k"
         print(first, "vs", second, compare_coverage(rows, first, second))
+
+    states = quote_states(rows, "dec18_100k", "dec25_100k")
+    print("\n$100,000 from December 18 to 25, by price availability")
+    options = ("both", "buy_only", "sell_only", "neither")
+    print("Dec 18 / Dec 25", *options)
+    for start in options:
+        print(start, *(states[start, end] for end in options))
+    print("Gained a pair", sum(n for (a, b), n in states.items() if a != "both" and b == "both"))
+    print("Lost a pair", sum(n for (a, b), n in states.items() if a == "both" and b != "both"))
+    print("Any change across the four states", sum(n for (a, b), n in states.items() if a != b))
 
     path = FILE.with_name("feel-christmas-contract-hours-2026.csv")
     expected = counts(rows, "25", 100)["two_prices"]
