@@ -1,0 +1,21 @@
+TY  - RPRT
+AU  - Feel.cash
+TI  - How order size changes tokenized stock quotes
+PY  - 2026
+DA  - 2026/12/27
+PB  - Feel.cash
+UR  - https://feel.cash/tokenized-stock-prices/methodology#order-size-study
+AB  - 1,184 matched comparisons at three order sizes for 11 companies. Observations are indicative onchain buy quotes before fees.
+N1  - November 30 to December 24, 2026. Data release v2026.12.
+ER  -
+
+TY  - RPRT
+AU  - Feel.cash
+TI  - Do tokenized stock quotes differ more on Sundays?
+PY  - 2026
+DA  - 2026/12/27
+PB  - Feel.cash
+UR  - https://feel.cash/tokenized-stock-prices/methodology#weekend-study
+AB  - Friday, Saturday and Sunday quotes for 11 companies, matched by company, hour, order size and token set. Observations are indicative onchain buy quotes before fees.
+N1  - Three weekends from December 4 to 20, 2026. Data release v2026.12-weekends.
+ER  -

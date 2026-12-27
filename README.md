@@ -8,6 +8,10 @@ How often does the lowest quoted price for a tokenized stock come from a differe
 
 The range across all issuers was wider. The median difference between the highest and lowest quotes rose from **0.20%** at $1,000 to **0.34%** at $10,000 and **3.43%** at $100,000. The range was larger at $100,000 than at $1,000 in 1,149 of 1,184 comparisons (97.04%). These figures describe indicative quotes. No trades were executed for this study.
 
+We also compared the [same companies from Friday to Sunday](weekends/). At $1,000 the gap widened in 96 of 198 comparisons and narrowed in 102. Those Friday hours also appear in the order size study. Adding the two samples would count some quotes twice.
+
+[Use the CSVs in Python](#use-the-csvs-in-python) · [Cite either study](#cite-either-study)
+
 ## Results by ticker
 
 The gaps compare the highest and lowest prices per share within an hour. The last column shows how often the lowest-priced issuer differed between the smallest and largest order.
@@ -87,8 +91,41 @@ To inspect missing observations before comparing prices, try the [Grafana Infini
 
 Issuer terms, backing and holder rights can differ. These comparisons describe quoted prices alone. They cannot establish realized savings, returns, execution quality or which issuer is preferable. Missing quotes can reflect unavailable routes, liquidity limits or incomplete data. Requiring all three amounts favors issuers able to quote larger orders. The sample excludes direct institutional issuance, redemptions and centralized order books. Repeated observations of the same company can be correlated.
 
-**Disclosure.** Feel.cash produced this study. Feel offers some of the tokenized stocks covered here and earns trading fees.
+**Disclosure.** Feel.cash produced this study. Feel offers some of the tokenized stocks covered here and earns trading fees. The analysis and replication materials were prepared with AI assistance.
 
-## Source and reuse
+## Use the CSVs in Python
 
-For the live quote service and the terms for reusing quotes, see [Feel.cash market data](https://feel.cash/agents#terms). Suggested source credit for this analysis is “Feel.cash, [Tokenized stock quotes at three order sizes](https://feel.cash/tokenized-stock-prices/methodology#order-size-study), November 30 to December 24, 2026.”
+Both studies include local data and Python scripts. The [weekend study](weekends/) has its own instructions. In a notebook without a local copy, these two versioned files give you the same rows.
+
+```python
+import csv
+from io import StringIO
+from urllib.request import urlopen
+
+base = "https://github.com/gonzaloreciog/feel-tokenized-stock-quotes/releases/download"
+
+def comparisons(release, filename):
+    with urlopen(f"{base}/{release}/{filename}", timeout=30) as response:
+        return list(csv.DictReader(StringIO(response.read().decode("utf-8"))))
+
+orders = comparisons("v2026.12", "feel-tokenized-stock-gaps-2026-12.csv")
+weekends = comparisons("v2026.12-weekends", "feel-weekend-stock-quotes-2026-12.csv")
+
+changes = sum(int(row["cheapest_changed"]) for row in orders)
+pairs = [row for row in weekends if row["order_usd"] == "1000"]
+wider = sum(float(row["sunday_gap_pct"]) > float(row["friday_gap_pct"]) for row in pairs)
+
+print(f"Lowest-priced issuer changed with order size in {changes} of {len(orders)} comparisons.")
+print(f"The quote gap widened on Sunday in {wider} of {len(pairs)} comparisons at $1,000.")
+```
+
+The two lines should report **896 of 1,184** and **96 of 198**. At the larger $100,000 size, nine weekend rows lack enough issuers for a comparison. Leave those cells empty when importing the data.
+
+## Cite either study
+
+- Feel.cash (2026). [How order size changes tokenized stock quotes](https://feel.cash/tokenized-stock-prices/methodology#order-size-study). [Data and report](https://github.com/gonzaloreciog/feel-tokenized-stock-quotes/releases/tag/v2026.12).
+- Feel.cash (2026). [Do tokenized stock quotes differ more on Sundays?](https://feel.cash/tokenized-stock-prices/methodology#weekend-study) [Data, report and worksheet](https://github.com/gonzaloreciog/feel-tokenized-stock-quotes/releases/tag/v2026.12-weekends).
+
+Import both entries as [BibTeX](references.bib) or [RIS](references.ris) and keep the study you used. [CITATION.cff](CITATION.cff) describes the collection.
+
+[Report a data issue](https://docs.feel.cash/more/status-and-support#report-a-data-error) · [Terms for live quotes](https://feel.cash/agents#terms)
