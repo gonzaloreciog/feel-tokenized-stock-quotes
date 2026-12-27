@@ -1,0 +1,78 @@
+# Tokenized stock quotes at three order sizes
+
+**Feel.cash · November 30 to December 24, 2026 · Analysis dated December 27, 2026**
+
+How often does the lowest quoted price for a tokenized stock come from a different issuer when the order grows from $1,000 to $100,000? In this sample it happened in **896 of 1,184 comparisons (75.68%)**. Keeping the issuer with the lowest $1,000 quote would have raised the $100,000 price per share by a median **0.14%** across all 1,184 comparisons, including those where the issuer stayed the same.
+
+The range across all issuers was wider. The median difference between the highest and lowest quotes rose from **0.20%** at $1,000 to **0.34%** at $10,000 and **3.43%** at $100,000. The range was larger at $100,000 than at $1,000 in 1,149 of 1,184 comparisons (97.04%). These figures describe indicative quotes. No trades were executed for this study.
+
+## Results by ticker
+
+The gaps compare the highest and lowest prices per share within an hour. The last column shows how often the lowest-priced issuer differed between the smallest and largest order.
+
+| Ticker | Hours | Gap at $1K | Gap at $10K | Gap at $100K | Issuer changed |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| MSFT | 108 | 0.37% | 0.83% | 8.14% | 85.19% |
+| AMZN | 109 | 0.16% | 0.33% | 5.76% | 57.80% |
+| GOOGL | 109 | 0.17% | 0.34% | 5.57% | 58.72% |
+| META | 109 | 0.19% | 0.31% | 5.50% | 76.15% |
+| AAPL | 109 | 0.19% | 0.55% | 5.30% | 74.31% |
+| INTC | 98 | 0.44% | 1.86% | 4.04% | 92.86% |
+| MSTR | 106 | 0.32% | 0.73% | 3.27% | 86.79% |
+| NVDA | 109 | 0.17% | 0.17% | 1.94% | 64.22% |
+| TSLA | 109 | 0.13% | 0.18% | 1.43% | 68.81% |
+| ANT | 109 | 0.24% | 0.25% | 0.43% | 80.73% |
+| SPCX | 109 | 0.13% | 0.14% | 0.39% | 88.99% |
+| ALL | 1184 | 0.20% | 0.34% | 3.43% | 75.68% |
+
+[Hourly comparisons](feel-tokenized-stock-gaps-2026-12.csv) · [Summary](feel-tokenized-stock-summary-2026-12.csv) · [Live quotes by issuer](https://feel.cash/tokenized-stock-prices) · [Issuer documents](https://feel.cash/tokenized-stock-issuers)
+
+## Sample
+
+We selected 11 companies for which several issuers offered tokenized versions. The tickers are AAPL, AMZN, ANT, GOOGL, INTC, META, MSFT, MSTR, NVDA, SPCX and TSLA. The issuer labels were Backpack, bStocks, Coinbase, Ondo, Robinhood and xStocks. The sample was selected for coverage. It does not represent every company or every way to trade a tokenized stock.
+
+For each company and UTC hour, we compared the same issuers at all three purchase amounts. An issuer needed a valid buy quote for every amount. At least three issuers had to qualify. The set could vary across companies and hours. Of the 1,184 comparisons, 80 included three issuers, 305 included four, 283 included five and 516 included all six. This gives 5,971 issuer observations and 17,913 quotes, three for each issuer observation.
+
+We used the first available hourly record for each token from the [Feel.cash quote board](https://feel.cash/tokenized-stock-prices). Quotes can be taken at slightly different times within an hour. Each quote reflects an onchain route, adjusted for how many shares a token represents. The board omits unusually distant quotes. Network costs and app trading fees are excluded. [How Feel.cash compares prices](https://feel.cash/tokenized-stock-prices/methodology).
+
+Only full UTC hours inside the regular US equity session were eligible. We used weekday intervals starting at 15:00 through 20:00 UTC, corresponding to 10 a.m. through 3 p.m. in New York. The final hour ends at 4 p.m. New York time. On December 24 we used only hours starting at 15:00, 16:00 and 17:00 UTC because the market closed at 1 p.m. New York time. The opening half-hour was excluded. See the [NYSE trading schedule](https://www.nyse.com/trade/hours-calendars) and [Nasdaq's December 2026 early-close notice](https://www.nasdaqtrader.com/TraderNews.aspx?id=UTP2026-37).
+
+The earliest included hour started on November 30 at 17:00 UTC. The latest started on December 24 at 17:00 UTC. The file covers 109 distinct hourly intervals across 19 trading days. Each company contributed 98 to 109 observations.
+
+## Calculations
+
+The main file, `feel-tokenized-stock-gaps-2026-12.csv`, has one row per company and hour. All percentage columns use percentage units. A value of 0.50 means 0.50%. Each row receives equal weight.
+
+| Column | Meaning |
+| --- | --- |
+| `hour_utc` | Start of the one-hour interval, in UTC |
+| `ticker` | Company ticker |
+| `issuer_count` | Number of issuers with quotes at all three amounts |
+| `gap_1k_pct`, `gap_10k_pct`, `gap_100k_pct` | At each purchase amount, 100 × (highest quoted price per share ÷ lowest quoted price per share − 1) |
+| `cheapest_changed` | 1 if the issuer with the lowest buy quote differed between $1,000 and $100,000, otherwise 0. There were no ties for the lowest quote at either amount |
+| `extra_100k_pct` | 100 × (the $100,000 price per share from the issuer with the lowest $1,000 quote ÷ the lowest $100,000 price per share − 1) |
+| `gap_100k_without_highest_pct` | The $100,000 range recalculated after removing just the highest quote, using the same denominator |
+
+The last column checks how much one unusually expensive quote can affect the range. Removing it in each comparison brought the median $100,000 range down to 0.64%. This calculation leaves at least two issuers per comparison.
+
+## Reproduce the summary
+
+Keep `reproduce.py` and the main CSV in the same folder. Run the following with Python 3.9 or later.
+
+```sh
+python3 reproduce.py > reproduced.csv
+```
+
+Compare the result with `feel-tokenized-stock-summary-2026-12.csv`. The script calculates medians separately for each company and for all observations pooled together. The ALL row uses each company and hour once. The hourly CSV stores percentages to eight decimal places. The summary shows median percentages to four places and frequencies to two.
+
+To reproduce the 97.04% figure, count the rows where `gap_100k_pct` is greater than `gap_1k_pct` and divide by 1,184. The CSV contains derived comparisons. It lets readers check the summary without access to individual quotes. It does not contain the underlying token prices or identify the issuer with the lowest quote in each hour.
+
+## Interpretation and limits
+
+Issuer terms, backing and holder rights can differ. These comparisons describe quoted prices alone. They cannot establish realized savings, returns, execution quality or which issuer is preferable. Missing quotes can reflect unavailable routes, liquidity limits or incomplete data. Requiring all three amounts favors issuers able to quote larger orders. The sample excludes direct institutional issuance, redemptions and centralized order books. Repeated observations of the same company can be correlated.
+
+**Disclosure.** Feel.cash produced this study. Feel offers some of the tokenized stocks covered here and earns trading fees.
+
+## Source and reuse
+
+For the live quote service and the terms for reusing quotes, see [Feel.cash market data](https://feel.cash/agents#terms). Suggested source credit for this analysis is “Feel.cash, [Tokenized stock quotes at three order sizes](https://feel.cash/tokenized-stock-prices/methodology), November 30 to December 24, 2026.”
