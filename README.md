@@ -77,6 +77,10 @@ The full range and the cost of sticking with one issuer answer different questio
 
 Run `python3 sensitivity.py` to recreate the [breakdown by number of issuers](feel-quote-sensitivity-2026-12.csv). The three final columns are counts of company hours. They measure whether the range widened with size and whether either of the two differences at $100,000 reached 5%.
 
+## Explore the data visually
+
+The optional [Panel and HoloViews notebook](examples/) lets you filter the sample by issuer coverage and company. It starts with synthetic prices. A separate exercise loads this study’s CSV. [View the historical chart](examples/study.png).
+
 ## Interpretation and limits
 
 Issuer terms, backing and holder rights can differ. These comparisons describe quoted prices alone. They cannot establish realized savings, returns, execution quality or which issuer is preferable. Missing quotes can reflect unavailable routes, liquidity limits or incomplete data. Requiring all three amounts favors issuers able to quote larger orders. The sample excludes direct institutional issuance, redemptions and centralized order books. Repeated observations of the same company can be correlated.
