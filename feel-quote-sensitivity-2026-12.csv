@@ -1,0 +1,6 @@
+issuers_in_comparison,unique_companies,company_hours,issuer_company_hours,buy_quotes,cheapest_changed_count,cheapest_changed_pct,median_gap_1k_pct,median_gap_10k_pct,median_gap_100k_pct,median_extra_100k_pct,median_gap_100k_without_highest_pct,gap_wider_at_100k_count,gap_100k_at_least_5pct_count,extra_100k_at_least_5pct_count
+3,7,80,240,720,65,81.25,0.1471,0.5015,3.1957,0.5893,0.5414,78,10,4
+4,11,305,1220,3660,230,75.41,0.2286,0.6258,4.1115,0.2100,0.7542,299,119,8
+5,11,283,1415,4245,218,77.03,0.2456,0.4525,5.3394,0.1911,0.8482,268,159,4
+6,8,516,3096,9288,383,74.22,0.1781,0.2552,2.0064,0.0965,0.4842,504,170,4
+all,11,1184,5971,17913,896,75.68,0.1973,0.3354,3.4296,0.1390,0.6421,1149,458,20

@@ -2,6 +2,8 @@
 
 **Feel.cash · November 30 to December 24, 2026 · Analysis dated December 27, 2026**
 
+[Study on Feel.cash](https://feel.cash/tokenized-stock-prices/methodology#order-size-study) · [Two-page report (PDF)](https://feel.cash/research/feel-tokenized-stock-gaps-2026-12.pdf) · [Hourly dataset (CSV)](feel-tokenized-stock-gaps-2026-12.csv)
+
 How often does the lowest quoted price for a tokenized stock come from a different issuer when the order grows from $1,000 to $100,000? In this sample it happened in **896 of 1,184 comparisons (75.68%)**. Keeping the issuer with the lowest $1,000 quote would have raised the $100,000 price per share by a median **0.14%** across all 1,184 comparisons, including those where the issuer stayed the same.
 
 The range across all issuers was wider. The median difference between the highest and lowest quotes rose from **0.20%** at $1,000 to **0.34%** at $10,000 and **3.43%** at $100,000. The range was larger at $100,000 than at $1,000 in 1,149 of 1,184 comparisons (97.04%). These figures describe indicative quotes. No trades were executed for this study.
@@ -67,6 +69,14 @@ Compare the result with `feel-tokenized-stock-summary-2026-12.csv`. The script c
 
 To reproduce the 97.04% figure, count the rows where `gap_100k_pct` is greater than `gap_1k_pct` and divide by 1,184. The CSV contains derived comparisons. It lets readers check the summary without access to individual quotes. It does not contain the underlying token prices or identify the issuer with the lowest quote in each hour.
 
+## Does the result hold with all six issuers?
+
+In 516 comparisons covering eight companies, all six issuers quoted every amount. The lowest-priced issuer changed in 383 of them (74.22%). Keeping the issuer with the lowest $1,000 quote at $100,000 added a median 0.0965% across these 516 observations. Companies and hours differ across groups, so this check cannot establish what adding an issuer does to prices.
+
+The full range and the cost of sticking with one issuer answer different questions. Of the 1,184 comparisons, 458 had a gap of at least 5% between the highest and lowest $100,000 quotes. Only 20 showed a difference that large between the $100,000 quote from the lowest-priced $1,000 issuer and the lowest available $100,000 quote.
+
+Run `python3 sensitivity.py` to recreate the [breakdown by number of issuers](feel-quote-sensitivity-2026-12.csv). The three final columns are counts of company hours. They measure whether the range widened with size and whether either of the two differences at $100,000 reached 5%.
+
 ## Interpretation and limits
 
 Issuer terms, backing and holder rights can differ. These comparisons describe quoted prices alone. They cannot establish realized savings, returns, execution quality or which issuer is preferable. Missing quotes can reflect unavailable routes, liquidity limits or incomplete data. Requiring all three amounts favors issuers able to quote larger orders. The sample excludes direct institutional issuance, redemptions and centralized order books. Repeated observations of the same company can be correlated.
@@ -75,4 +85,4 @@ Issuer terms, backing and holder rights can differ. These comparisons describe q
 
 ## Source and reuse
 
-For the live quote service and the terms for reusing quotes, see [Feel.cash market data](https://feel.cash/agents#terms). Suggested source credit for this analysis is “Feel.cash, [Tokenized stock quotes at three order sizes](https://feel.cash/tokenized-stock-prices/methodology), November 30 to December 24, 2026.”
+For the live quote service and the terms for reusing quotes, see [Feel.cash market data](https://feel.cash/agents#terms). Suggested source credit for this analysis is “Feel.cash, [Tokenized stock quotes at three order sizes](https://feel.cash/tokenized-stock-prices/methodology#order-size-study), November 30 to December 24, 2026.”
