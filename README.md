@@ -8,6 +8,8 @@ How often does the lowest quoted price for a tokenized stock come from a differe
 
 The range across all issuers was wider. The median difference between the highest and lowest quotes rose from **0.20%** at $1,000 to **0.34%** at $10,000 and **3.43%** at $100,000. The range was larger at $100,000 than at $1,000 in 1,149 of 1,184 comparisons (97.04%). These figures describe indicative quotes. No trades were executed for this study.
 
+In a [separate weekend comparison](weekends/), we kept the same issuers from Friday through Sunday at the same clock hour. At $1,000 the gap widened on Sunday in 96 of 198 comparisons and narrowed in 102. Those Friday hours also appear in this study.
+
 ## Results by ticker
 
 The gaps compare the highest and lowest prices per share within an hour. The last column shows how often the lowest-priced issuer differed between the smallest and largest order.
