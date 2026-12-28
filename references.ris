@@ -19,3 +19,25 @@ UR  - https://feel.cash/tokenized-stock-prices/methodology#weekend-study
 AB  - Friday, Saturday and Sunday quotes for 11 companies, matched by company, hour, order size and token set. Observations are indicative onchain buy quotes before fees.
 N1  - Three weekends from December 4 to 20, 2026. Data release v2026.12-weekends.
 ER  -
+
+TY  - RPRT
+AU  - Feel.cash
+TI  - Did tokenized stocks still show buy and sell prices on Christmas Day?
+PY  - 2026
+DA  - 2026/12/27
+PB  - Feel.cash
+UR  - https://feel.cash/tokenized-stock-prices/methodology#christmas-study
+AB  - Nasdaq was closed on December 25, 2026. We checked 66 tokens for 11 companies from 10 a.m. to 4 p.m. in New York, using the first record of indicative prices saved each hour.
+N1  - Four Fridays from December 4 to 25, 2026. Data release v2026.12-christmas.1.
+ER  -
+
+TY  - RPRT
+AU  - Feel.cash
+TI  - Did the same token have the lowest buy quote at noon and midnight?
+PY  - 2026
+DA  - 2026/12/28
+PB  - Feel.cash
+UR  - https://feel.cash/tokenized-stock-prices/methodology#midnight-study
+AB  - From December 7 to 23, 2026, we compared $1K buy quotes for seven tokenized stocks across six issuers. We used the first reading per token in the noon hour and the next midnight hour in New York. Each hour needed at least three prices.
+N1  - Ten pairs of trading days from December 7 to 23, 2026. Data release v2026.12-midnight.
+ER  -

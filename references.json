@@ -1,0 +1,98 @@
+[
+  {
+    "id": "FeelCash2026OrderSize",
+    "type": "report",
+    "title": "How order size changes tokenized stock quotes",
+    "author": [
+      {
+        "literal": "Feel.cash"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          27
+        ]
+      ]
+    },
+    "publisher": "Feel.cash",
+    "URL": "https://feel.cash/tokenized-stock-prices/methodology#order-size-study",
+    "version": "v2026.12",
+    "abstract": "We compared 17,913 indicative buy quotes for 11 companies from November 30 to December 24, 2026. Each hourly comparison included at least three issuers quoting the same stock at $1K, $10K and $100K.",
+    "note": "November 30 to December 24, 2026. Data release v2026.12."
+  },
+  {
+    "id": "FeelCash2026Weekends",
+    "type": "report",
+    "title": "Do tokenized stock quotes differ more on Sundays?",
+    "author": [
+      {
+        "literal": "Feel.cash"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          27
+        ]
+      ]
+    },
+    "publisher": "Feel.cash",
+    "URL": "https://feel.cash/tokenized-stock-prices/methodology#weekend-study",
+    "version": "v2026.12-weekends",
+    "abstract": "Over three weekends in December 2026, we compared indicative buy quotes for 11 companies. For each amount, we matched the same tokens from at least three issuers at the same New York hour on Friday, Saturday and Sunday.",
+    "note": "Three weekends from December 4 to 20, 2026. Data release v2026.12-weekends."
+  },
+  {
+    "id": "FeelCash2026Christmas",
+    "type": "report",
+    "title": "Did tokenized stocks still show buy and sell prices on Christmas Day?",
+    "author": [
+      {
+        "literal": "Feel.cash"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          27
+        ]
+      ]
+    },
+    "publisher": "Feel.cash",
+    "URL": "https://feel.cash/tokenized-stock-prices/methodology#christmas-study",
+    "version": "v2026.12-christmas.1",
+    "abstract": "Nasdaq was closed on December 25, 2026. We checked 66 tokens for 11 companies from 10 a.m. to 4 p.m. in New York, using the first record of indicative prices saved each hour.",
+    "note": "Four Fridays from December 4 to 25, 2026. Data release v2026.12-christmas.1."
+  },
+  {
+    "id": "FeelCash2026Midnight",
+    "type": "report",
+    "title": "Did the same token have the lowest buy quote at noon and midnight?",
+    "author": [
+      {
+        "literal": "Feel.cash"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          28
+        ]
+      ]
+    },
+    "publisher": "Feel.cash",
+    "URL": "https://feel.cash/tokenized-stock-prices/methodology#midnight-study",
+    "version": "v2026.12-midnight",
+    "abstract": "From December 7 to 23, 2026, we compared $1K buy quotes for seven tokenized stocks across six issuers. We used the first reading per token in the noon hour and the next midnight hour in New York. Each hour needed at least three prices.",
+    "note": "Ten pairs of trading days from December 7 to 23, 2026. Data release v2026.12-midnight."
+  }
+]

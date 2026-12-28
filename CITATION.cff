@@ -1,23 +1,27 @@
 cff-version: 1.2.0
 type: dataset
-title: "Tokenized stock quotes by order size and day of the week"
+title: "Tokenized stock quotes by issuer, order size and time"
 authors:
   - name: "Feel.cash"
-message: "For an individual study, cite its entry in references.bib or references.ris. Cite the collection below when using both."
-date-released: 2026-12-27
+message: "For each study you use, cite its entry in references.bib, references.ris or references.json. Use this record for the collection."
+date-released: 2026-12-28
 url: "https://feel.cash/tokenized-stock-prices/methodology"
 repository-code: "https://github.com/gonzaloreciog/feel-tokenized-stock-quotes"
 abstract: >-
-  Two studies of indicative onchain buy quotes for tokens linked to 11 US stocks.
-  One compares issuers at three order sizes during regular trading hours.
-  The other matches the same tokens across Friday, Saturday and Sunday on
-  three December weekends. Some Friday observations overlap. Quotes exclude
-  network costs and app fees. The files include derived comparisons and
-  replication code. Feel.cash offers some of the products and earns trading fees.
+  Four studies of indicative onchain prices for tokens linked to US stocks.
+  The first compares buy quotes at three order sizes. The second matches the
+  same tokens on Fridays, Saturdays and Sundays. The third checks for buy
+  and sell quotes on Christmas Day and three earlier Fridays. The fourth
+  compares the tokens with the lowest buy quotes at noon and midnight in
+  New York. The studies share some observations. Quotes exclude network
+  costs and app fees. Feel.cash offers some of the products and earns trading
+  fees. The collection includes derived data and code to reproduce the results.
 keywords:
   - tokenized stocks
   - price dispersion
   - financial data
+  - market hours
+  - missing data
 references:
   - type: data
     authors:
@@ -35,3 +39,19 @@ references:
     version: "v2026.12-weekends"
     url: "https://feel.cash/tokenized-stock-prices/methodology#weekend-study"
     repository-artifact: "https://github.com/gonzaloreciog/feel-tokenized-stock-quotes/releases/tag/v2026.12-weekends"
+  - type: data
+    authors:
+      - name: "Feel.cash"
+    title: "Did tokenized stocks still show buy and sell prices on Christmas Day?"
+    date-released: 2026-12-27
+    version: "v2026.12-christmas.1"
+    url: "https://feel.cash/tokenized-stock-prices/methodology#christmas-study"
+    repository-artifact: "https://github.com/gonzaloreciog/feel-tokenized-stock-quotes/releases/tag/v2026.12-christmas.1"
+  - type: data
+    authors:
+      - name: "Feel.cash"
+    title: "Did the same token have the lowest buy quote at noon and midnight?"
+    date-released: 2026-12-28
+    version: "v2026.12-midnight"
+    url: "https://feel.cash/tokenized-stock-prices/methodology#midnight-study"
+    repository-artifact: "https://github.com/gonzaloreciog/feel-tokenized-stock-quotes/releases/tag/v2026.12-midnight"

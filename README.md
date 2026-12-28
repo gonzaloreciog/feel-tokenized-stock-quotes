@@ -1,4 +1,22 @@
-# Tokenized stock quotes at three order sizes
+# Tokenized stock quotes across issuers
+
+**Feel.cash · Four studies · November 30 to December 25, 2026**
+
+Does the same token offer the lowest buy price at different order sizes and times of day? When the US stock market closes, do the same tokens still have both a buy and a sell quote?
+
+| Question | Report | Data and calculations |
+| --- | --- | --- |
+| Does the lowest-priced token change with order size? | [Three order sizes](https://feel.cash/tokenized-stock-prices/methodology#order-size-study) | [1,184 comparisons](#tokenized-stock-quotes-at-three-order-sizes) |
+| Is the price range wider on Sundays? | [Three weekends](https://feel.cash/tokenized-stock-prices/methodology#weekend-study) | [Friday to Sunday](weekends/) |
+| Did the same tokens have buy and sell prices on Christmas Day? | [Four Fridays](https://feel.cash/tokenized-stock-prices/methodology#christmas-study) | [396 observations per Friday](christmas/) |
+| Does the token with the lowest quote at noon still rank first at midnight? | [Noon and midnight](https://feel.cash/tokenized-stock-prices/methodology#midnight-study) | [Ten pairs of trading days](midnight/) |
+
+The studies use indicative onchain quotes before network costs and app fees. Some observations appear in more than one study. **Adding the samples would count some quotes twice.** Feel.cash offers some of these tokens and earns trading fees. We used AI to help prepare the analysis, code and text.
+
+[Use the CSVs in Python](#use-the-csvs-in-python) · [Cite a study](#cite-a-study) · [Check the price methodology](https://feel.cash/tokenized-stock-prices/methodology)
+
+## Tokenized stock quotes at three order sizes
+
 
 **Feel.cash · November 30 to December 24, 2026 · Analysis dated December 27, 2026**
 
@@ -7,10 +25,6 @@
 How often does the lowest quoted price for a tokenized stock come from a different issuer when the order grows from $1,000 to $100,000? In this sample it happened in **896 of 1,184 comparisons (75.68%)**. Keeping the issuer with the lowest $1,000 quote would have raised the $100,000 price per share by a median **0.14%** across all 1,184 comparisons, including those where the issuer stayed the same.
 
 The range across all issuers was wider. The median difference between the highest and lowest quotes rose from **0.20%** at $1,000 to **0.34%** at $10,000 and **3.43%** at $100,000. The range was larger at $100,000 than at $1,000 in 1,149 of 1,184 comparisons (97.04%). These figures describe indicative quotes. No trades were executed for this study.
-
-We also compared the [same companies from Friday to Sunday](weekends/). At $1,000 the gap widened in 96 of 198 comparisons and narrowed in 102. Those Friday hours also appear in the order size study. Adding the two samples would count some quotes twice.
-
-[Use the CSVs in Python](#use-the-csvs-in-python) · [Cite either study](#cite-either-study)
 
 ## Results by ticker
 
@@ -95,7 +109,7 @@ Issuer terms, backing and holder rights can differ. These comparisons describe q
 
 ## Use the CSVs in Python
 
-Both studies include local data and Python scripts. The [weekend study](weekends/) has its own instructions. In a notebook without a local copy, these two versioned files give you the same rows.
+Each study includes data and a Python script that runs locally. This example reads two versioned files from the public releases. It compares order sizes in one study and days of the week in the other.
 
 ```python
 import csv
@@ -121,11 +135,25 @@ print(f"The quote gap widened on Sunday in {wider} of {len(pairs)} comparisons a
 
 The two lines should report **896 of 1,184** and **96 of 198**. At the larger $100,000 size, nine weekend rows lack enough issuers for a comparison. Leave those cells empty when importing the data.
 
-## Cite either study
+## Two ways to check for missing quotes
 
-- Feel.cash (2026). [How order size changes tokenized stock quotes](https://feel.cash/tokenized-stock-prices/methodology#order-size-study). [Data and report](https://github.com/gonzaloreciog/feel-tokenized-stock-quotes/releases/tag/v2026.12).
-- Feel.cash (2026). [Do tokenized stock quotes differ more on Sundays?](https://feel.cash/tokenized-stock-prices/methodology#weekend-study) [Data, report and worksheet](https://github.com/gonzaloreciog/feel-tokenized-stock-quotes/releases/tag/v2026.12-weekends).
+For Christmas, first compare the totals for December 18 and 25 on the [one-page chart](https://feel.cash/research/feel-christmas-quote-map-2026.pdf). At $100,000, each Friday had 335 observations with both a buy and a sell price. Now match the same token and hour in the [data](christmas/). Only 315 had both prices on both dates. In 20 cases the pair appeared and in 20 it disappeared. Match slots within each company and hour only.
 
-Import both entries as [BibTeX](references.bib) or [RIS](references.ris) and keep the study you used. [CITATION.cff](CITATION.cff) describes the collection.
+For the overnight study, a blank means the buy quote is missing. Zero marks the lowest available buy quote. It can occur more than once if prices tie. [Joining the two hours in SQL](https://docs.feel.cash/developers-and-integrators/missing-stock-quotes-sql) shows why an inner join hides five missing midnight quotes even though it preserves all 210 groups. [Reshaping the same data in Polars and DuckDB](midnight/RESHAPE.md) shows how to keep empty cells. The [worked example](https://docs.feel.cash/developers-and-integrators/unpivot-missing-quotes) explains why that changes the denominator.
+
+<a name="cite-either-study"></a>
+
+## Cite a study
+
+Use the report title, date and link below. Include the data version if you used the CSV. These links open the relevant section of the study page.
+
+- Feel.cash (December 27, 2026). [How order size changes tokenized stock quotes](https://feel.cash/tokenized-stock-prices/methodology#order-size-study). [Data v2026.12](https://github.com/gonzaloreciog/feel-tokenized-stock-quotes/releases/tag/v2026.12).
+- Feel.cash (December 27, 2026). [Do tokenized stock quotes differ more on Sundays?](https://feel.cash/tokenized-stock-prices/methodology#weekend-study) [Data v2026.12-weekends](https://github.com/gonzaloreciog/feel-tokenized-stock-quotes/releases/tag/v2026.12-weekends).
+- Feel.cash (December 27, 2026). [Did tokenized stocks still show buy and sell prices on Christmas Day?](https://feel.cash/tokenized-stock-prices/methodology#christmas-study) [Data v2026.12-christmas.1](https://github.com/gonzaloreciog/feel-tokenized-stock-quotes/releases/tag/v2026.12-christmas.1).
+- Feel.cash (December 28, 2026). [Did the same token have the lowest buy quote at noon and midnight?](https://feel.cash/tokenized-stock-prices/methodology#midnight-study) [Data v2026.12-midnight](https://github.com/gonzaloreciog/feel-tokenized-stock-quotes/releases/tag/v2026.12-midnight).
+
+The [correction to the Christmas report](https://github.com/gonzaloreciog/feel-tokenized-stock-quotes/releases/tag/v2026.12-christmas.1) distinguishes the 40 observations that gained or lost a complete pair from all 52 that changed price availability. The CSV files are unchanged.
+
+Import the four entries as [BibTeX](references.bib), [RIS](references.ris) or [CSL JSON](references.json). [CITATION.cff](CITATION.cff) describes the whole collection.
 
 [Report a data issue](https://docs.feel.cash/more/status-and-support#report-a-data-error) · [Terms for live quotes](https://feel.cash/agents#terms)
